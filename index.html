@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4-Week Fat Loss & Training Plan</title>
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #1e293b;
+      --card: rgba(255,255,255,0.96);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #22c55e;
+      --accent2: #38bdf8;
+      --line: #e2e8f0;
+      --chip: #e0f2fe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: #fff;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1, h2, h3 { margin: 0 0 12px; }
+    p { line-height: 1.5; }
+    .hero {
+      background: linear-gradient(135deg, rgba(34,197,94,.18), rgba(56,189,248,.18));
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+    .hero .sub { color: rgba(255,255,255,.85); max-width: 1000px; }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 18px;
+    }
+    button {
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font-weight: 700;
+    }
+    button.active {
+      background: var(--accent);
+      color: #052e16;
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.25);
+      margin-bottom: 18px;
+    }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 8px; }
+    .chip {
+      background: var(--chip);
+      color: #075985;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      margin-top: 10px;
+      background: #fff;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+    tr:last-child td { border-bottom: 0; }
+    ul {
+      margin: 8px 0 0 18px;
+      color: var(--muted);
+    }
+    .note {
+      border-left: 4px solid var(--accent);
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: var(--text);
+      margin-top: 14px;
+    }
+    .warn { border-left-color: #f59e0b; }
+    .small { color: var(--muted); font-size: 14px; }
+    .week-label {
+      display: inline-block;
+      background: #ecfeff;
+      color: #155e75;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .footer {
+      color: rgba(255,255,255,.8);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .timeline .card strong { display: block; margin-bottom: 6px; }
+  </style>
+  <script>
+    function showPanel(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelector(`[data-target="${id}"]`).classList.add('active');
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>4-Week Fat Loss + Training Plan</h1>
+      <p class="sub">Built for an Indian vegetarian base with flexible swaps for overnight oats, eggs, whey, creatine, salad, and busy days. Also includes a practical lung-recovery section, a full upper/lower workout split, and a short morning meditation + calisthenics routine.</p>
+      <div class="footer">Use this as a weekly rotation. Repeat the 4 weeks again if you are still progressing.</div>
+    </div>
+
+    <div class="controls">
+      <button class="active" data-target="week1" onclick="showPanel('week1')">Week 1</button>
+      <button data-target="week2" onclick="showPanel('week2')">Week 2</button>
+      <button data-target="week3" onclick="showPanel('week3')">Week 3</button>
+      <button data-target="week4" onclick="showPanel('week4')">Week 4</button>
+      <button data-target="swaps" onclick="showPanel('swaps')">Flexible Swaps</button>
+      <button data-target="workout" onclick="showPanel('workout')">Workout Program</button>
+      <button data-target="morning" onclick="showPanel('morning')">Morning Routine</button>
+      <button data-target="recovery" onclick="showPanel('recovery')">Lung Recovery</button>
+    </div>
+
+    <section id="week1" class="panel active">
+      <span class="week-label">Week 1 — Reset</span>
+      <h2>Goal</h2>
+      <p class="small">Reduce bloating, get protein consistent, and lock meal timing.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Daily Timing</h3>
+          <ul>
+            <li>7:30 AM — Water + black coffee/tea if you use it</li>
+            <li>8:00 AM — Breakfast</li>
+            <li>12:30 PM — Lunch</li>
+            <li>4:30 PM — Snack</li>
+            <li>7:30 PM — Dinner</li>
+            <li>9:30 PM — Collagen or herbal tea</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Meal Plan</h3>
+          <table>
+            <tr><th>Meal</th><th>Veg version</th><th>Flex version</th></tr>
+            <tr><td>Breakfast</td><td>Moong chilla 2 + curd 100 g</td><td>Overnight oats 40 g + whey 1 scoop</td></tr>
+            <tr><td>Lunch</td><td>2 roti + dal 1 cup + paneer 100 g + salad</td><td>1 cup cooked rice + rajma 1 cup + salad</td></tr>
+            <tr><td>Snack</td><td>Roasted chana 30 g</td><td>2 boiled eggs or protein shake</td></tr>
+            <tr><td>Dinner</td><td>Tofu 120 g + vegetables + salad</td><td>Shakshuka 2 eggs + salad</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Supplements:</strong> Morning multivitamin + omega-3 with food. Creatine 5 g daily, any time. Whey protein 1 scoop post-workout or when protein is low. Collagen at night.
+      </div>
+    </section>
+
+    <section id="week2" class="panel">
+      <span class="week-label">Week 2 — Build</span>
+      <h2>Goal</h2>
+      <p class="small">Keep the same structure but make protein a little more reliable on busy days.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Daily Focus</h3>
+          <ul>
+            <li>1 high-protein breakfast</li>
+            <li>1 salad bowl every day</li>
+            <li>1 workout or 8k–10k steps on most days</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Meal Plan</h3>
+          <table>
+            <tr><th>Meal</th><th>Veg version</th><th>Flex version</th></tr>
+            <tr><td>Breakfast</td><td>Overnight oats 40 g + whey 1 scoop</td><td>Egg bhurji 3 eggs + toast 1 slice</td></tr>
+            <tr><td>Lunch</td><td>2 roti + chole 1 cup + salad + curd</td><td>Rice 1 cup cooked + rajma/tofu + salad</td></tr>
+            <tr><td>Snack</td><td>Peanuts 20 g + tea</td><td>Boiled eggs 2</td></tr>
+            <tr><td>Dinner</td><td>Paneer bhurji 100 g + vegetables</td><td>Shakshuka 2 eggs + cucumber salad</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Simple rule:</strong> If a meal is low on protein, add whey or eggs instead of adding extra carbs.
+      </div>
+    </section>
+
+    <section id="week3" class="panel">
+      <span class="week-label">Week 3 — Tighten</span>
+      <h2>Goal</h2>
+      <p class="small">Tighten portions slightly while keeping protein high so the fat loss keeps moving.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Portion Targets</h3>
+          <ul>
+            <li>Roti: 2 at lunch, 1 at dinner if needed</li>
+            <li>Rice: 1 cup cooked</li>
+            <li>Paneer/tofu: 100–120 g</li>
+            <li>Eggs: 2–3</li>
+            <li>Salad: 1 large bowl</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Meal Plan</h3>
+          <table>
+            <tr><th>Meal</th><th>Veg version</th><th>Flex version</th></tr>
+            <tr><td>Breakfast</td><td>Besan chilla 2 + curd</td><td>Overnight oats + whey + chia 1 tsp</td></tr>
+            <tr><td>Lunch</td><td>Dal 1 cup + roti 2 + paneer 100 g + salad</td><td>Rajma 1 cup + rice 1 cup + salad</td></tr>
+            <tr><td>Snack</td><td>Roasted chana 30 g</td><td>2 boiled eggs + cucumber</td></tr>
+            <tr><td>Dinner</td><td>Tofu 120 g stir-fry + salad</td><td>Egg curry light + salad</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Optional add-on:</strong> If hunger is high, add extra salad, cucumber, tomato, or soup instead of extra rice or roti.
+      </div>
+    </section>
+
+    <section id="week4" class="panel">
+      <span class="week-label">Week 4 — Sustain</span>
+      <h2>Goal</h2>
+      <p class="small">Make it easy enough to continue for another month without burnout.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Best “Repeatable” Day</h3>
+          <ul>
+            <li>Breakfast: oats + whey or 2 chilla + curd</li>
+            <li>Lunch: 2 roti + dal + paneer/tofu + salad</li>
+            <li>Snack: protein shake or eggs</li>
+            <li>Dinner: shakshuka or tofu stir-fry + salad</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Weekend Flex</h3>
+          <ul>
+            <li>Use eggs for breakfast once or twice</li>
+            <li>Keep one meal more relaxed</li>
+            <li>Still keep protein the same</li>
+            <li>Do not turn the whole weekend into a cheat</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Measurement reminder:</strong> oats are measured dry; rice is measured cooked; paneer/tofu are best tracked raw weight; dal/rajma/chole are easiest to track cooked.
+      </div>
+    </section>
+
+    <section id="swaps" class="panel">
+      <h2>Flexible Swaps</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Breakfast swaps</h3>
+          <ul>
+            <li>Overnight oats + whey</li>
+            <li>Moong chilla + curd</li>
+            <li>Egg bhurji + toast</li>
+            <li>Boiled eggs + fruit</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Lunch swaps</h3>
+          <ul>
+            <li>Roti + dal + salad</li>
+            <li>Rice + rajma + salad</li>
+            <li>Paneer/tofu bowl + veggies</li>
+            <li>Chole + roti + salad</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Snack swaps</h3>
+          <ul>
+            <li>Protein shake</li>
+            <li>Boiled eggs</li>
+            <li>Roasted chana</li>
+            <li>Curd or buttermilk</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dinner swaps</h3>
+          <ul>
+            <li>Shakshuka</li>
+            <li>Paneer bhurji</li>
+            <li>Tofu stir-fry</li>
+            <li>Vegetable soup + salad + eggs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note warn">
+        <strong>No detox gimmicks:</strong> there is no special drink that “cleans” the lungs. Use drinks only for hydration and comfort.
+      </div>
+    </section>
+
+    <section id="workout" class="panel">
+      <h2>Workout Program 1 — Upper / Lower Split</h2>
+      <p class="small">Use this on 4 training days per week. Example schedule: Mon Upper, Tue Lower, Thu Upper, Fri Lower. Rest or walk on the other days.</p>
+      <div class="chip-row">
+        <span class="chip">Upper A</span>
+        <span class="chip">Lower A</span>
+        <span class="chip">Upper B</span>
+        <span class="chip">Lower B</span>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Workout Upper A</h3>
+          <table>
+            <tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Tempo</th></tr>
+            <tr><td>Bench Press</td><td>4</td><td>8</td><td>3-0-1-0</td></tr>
+            <tr><td>Chest Supported DB Row</td><td>3</td><td>8-10</td><td>3-0-1-0</td></tr>
+            <tr><td>Chest Flye Machine</td><td>3</td><td>8-10</td><td>Controlled</td></tr>
+            <tr><td>T-Bar Row</td><td>3</td><td>10-12</td><td>4-1-0-1</td></tr>
+            <tr><td>Lateral Raises</td><td>3</td><td>15</td><td>Controlled</td></tr>
+            <tr><td>Machine Shoulder Press</td><td>3</td><td>10</td><td>4-1-0-1</td></tr>
+            <tr><td>Tricep Ext</td><td>3</td><td>15</td><td>Controlled</td></tr>
+            <tr><td>Bicep Curls</td><td>3</td><td>15</td><td>Controlled</td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Workout Lower A</h3>
+          <table>
+            <tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Tempo</th></tr>
+            <tr><td>Barbell Squat</td><td>4</td><td>6-8</td><td>Controlled</td></tr>
+            <tr><td>Leg Press</td><td>4</td><td>10-12</td><td>3-1-0-0</td></tr>
+            <tr><td>Hamstring Curls</td><td>3</td><td>12</td><td>Controlled</td></tr>
+            <tr><td>Goblet Squats</td><td>3</td><td>12</td><td>Controlled</td></tr>
+            <tr><td>Leg Ext</td><td>3</td><td>10-12</td><td>3-1</td></tr>
+            <tr><td>Lunges</td><td>2</td><td>20</td><td>Controlled</td></tr>
+            <tr><td>Hanging Leg Raises</td><td>3</td><td>Failure</td><td>Controlled</td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>Workout Upper B</h3>
+          <table>
+            <tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Tempo</th></tr>
+            <tr><td>DB Chest Press</td><td>4</td><td>8</td><td>Controlled</td></tr>
+            <tr><td>Lat Pulldown</td><td>3</td><td>12</td><td>Controlled</td></tr>
+            <tr><td>Shoulder Press</td><td>3</td><td>8-10</td><td>Controlled</td></tr>
+            <tr><td>Cable Row</td><td>3</td><td>10-12</td><td>4-1-0-1</td></tr>
+            <tr><td>Lateral Raises</td><td>3</td><td>15</td><td>Controlled</td></tr>
+            <tr><td>Machine Shoulder Press</td><td>3</td><td>8</td><td>Controlled</td></tr>
+            <tr><td>Tricep Ext</td><td>3</td><td>15</td><td>Controlled</td></tr>
+            <tr><td>Bicep Curls</td><td>3</td><td>15</td><td>Controlled</td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>How to use the split</h3>
+          <ul>
+            <li>Train 4 days per week</li>
+            <li>Rest 60–120 seconds between sets unless you need more on heavy compounds</li>
+            <li>Try to add a rep or a little weight over time</li>
+            <li>Keep one or two reps in reserve on most sets</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="morning" class="panel">
+      <h2>Morning Meditation + Calisthenics Routine</h2>
+      <p class="small">Keep it short, repeatable, and easy enough to do daily.</p>
+      <div class="timeline">
+        <div class="card">
+          <strong>5 minutes — Reset</strong>
+          <ul>
+            <li>Sit quietly</li>
+            <li>Slow nose breathing</li>
+            <li>Count breaths from 1 to 10 and restart</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>5 minutes — Mobility</strong>
+          <ul>
+            <li>Neck circles</li>
+            <li>Arm circles</li>
+            <li>Hip openers</li>
+            <li>Ankle mobility</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>10 minutes — Calisthenics basics</strong>
+          <ul>
+            <li>Push-ups: 3 sets</li>
+            <li>Bodyweight squats: 3 sets</li>
+            <li>Plank: 3 sets</li>
+            <li>Dead hang or scapular pulls if available</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Optional finish</strong>
+          <ul>
+            <li>2–5 minute walk</li>
+            <li>Water</li>
+            <li>Breakfast after you settle</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Good morning sequence:</strong> wake up → water → 5 min breathing → 5 min mobility → 10 min calisthenics → breakfast.
+      </div>
+    </section>
+
+    <section id="recovery" class="panel">
+      <h2>Lung Recovery Support</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Best habit stack</h3>
+          <ul>
+            <li>Stop smoking or reduce exposure as much as possible</li>
+            <li>Walk or do light cardio most days</li>
+            <li>Drink enough water</li>
+            <li>Avoid secondhand smoke and heavy pollution when possible</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Simple drink ideas</h3>
+          <ul>
+            <li>Warm water</li>
+            <li>Ginger tea</li>
+            <li>Lemon water</li>
+            <li>Honey + warm water</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Important:</strong> these drinks may feel soothing, but quitting smoking is what actually allows the lungs to start repairing themselves over time.
+      </div>
+    </section>
+
+    <p class="footer">Tip: use Week 1–4 in order once, then repeat the week that fits your routine best.</p>
+  </div>
+</body>
+</html>
